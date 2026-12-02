@@ -124,24 +124,17 @@ st.caption(
     f"from before 1950."
 )
 
-# TODO (Elsie): rewrite this paragraph in your own words before submitting.
 st.markdown(
     """
-**About this visualization.** *(draft)*
-The top chart highlights how the number of reports changed over time: reports
-grow slowly from the 1950s, jump around 2000, peak in 2004, and decline after that.
-The bottom chart lets you check whether the season mix changes over time: summer has
-the most reports in every decade, and fall is second in every decade from the 1960s
-on, possibly because that is when more people are outdoors.
-*Design choices:* years are on an ordinal x-axis because each bar is a count for one
-year; I used bars instead of a line so that a brushed range of years is easy to see.
-The brush is linked to the season chart, which uses a horizontal bar chart in a fixed
-season order (spring to winter) rather than sorted by size, so the order stays the
-same as the selection changes. Each season has its own color, but the season is also
-written on the axis, so the chart does not depend on color alone.
-*With more time:* I would show reports per year as a share of all reports, add a
-note on the chart explaining the jump around 2000 (after checking what caused it), and
-compare report counts with outdoor recreation data.
+**About this visualization.** 
+I used horizontal bars to keep
+state names readable and sorted them by total so the ranking is easy to scan.
+The stacked segments show which BFRO classifications contribute to each state's
+total. Two blues distinguish Classes A and B, while orange makes Class C easier
+to spot. The slider sets how many states appear, and the classification filter
+recalculates the ranking for the report types you choose. With more time, I'd
+add a per-capita view alongside the raw counts to see how the ranking changes
+when state populations are taken into account.
 """
 )
 
