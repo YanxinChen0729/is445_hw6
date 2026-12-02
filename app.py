@@ -195,7 +195,8 @@ else:
 # TODO (Elsie): rewrite this paragraph in your own words before submitting.
 st.markdown(
     f"""
-**About this visualization.** {ranking_text} I used horizontal bars to keep
+**About this visualization.** 
+I used horizontal bars to keep
 state names readable and sorted them by total so the ranking is easy to scan.
 The stacked segments show which BFRO classifications contribute to each state's
 total. Two blues distinguish Classes A and B, while orange makes Class C easier
