@@ -196,6 +196,9 @@ else:
 st.markdown(
     f"""
 **About this visualization.** 
+This chart shows which states have the most reports: 
+with all classifications included, Washington leads by a wide margin (563 reports), 
+followed by California, Florida, and Ohio.
 I used horizontal bars to keep
 state names readable and sorted them by total so the ranking is easy to scan.
 The stacked segments show which BFRO classifications contribute to each state's
