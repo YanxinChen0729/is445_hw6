@@ -113,7 +113,11 @@ by_season = (
                 title="Season of the reports in the selected years")
 )
 
-st.altair_chart(alt.vconcat(per_year, by_season))
+st.altair_chart(
+    alt.vconcat(per_year, by_season)
+    .configure_axis(labelFontSize=13, titleFontSize=14)
+    .configure_title(fontSize=16, anchor="start")
+)
 
 st.caption(
     f"Not shown: {n_no_date:,} reports with no date, and {n_before_1950:,} reports "
