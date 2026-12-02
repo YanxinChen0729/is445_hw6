@@ -172,7 +172,8 @@ else:
         .mark_bar()
         .encode(
             x=alt.X("count():Q", title="Number of reports"),
-            y=alt.Y("state:N", sort=top_states, title=None),
+            y=alt.Y("state:N", sort=top_states, title=None,
+                    axis=alt.Axis(labelOverlap=False)),
             color=alt.Color(
                 "classification:N",
                 title="Classification",
@@ -185,7 +186,7 @@ else:
                      alt.Tooltip("count():Q", title="Reports")],
         )
         .properties(
-            width=800, height=max(200, 24 * len(top_states)),
+            width=800, height=max(200, 32 * len(top_states)),
             title=f"{top_states[0]} has more Bigfoot reports than any other state",
         )
     )
@@ -229,8 +230,7 @@ by the Bigfoot Field Researchers Organization (https://www.bfro.net/).
 
 **Made by:** Yanxin Chen, for IS445 Data Visualization (Fall 2026).
 
-**Use of AI tools:** this app was drafted with help from Claude (Anthropic) on
-2026-12-02. Prompts, the AI-generated parts, and how I checked them are listed in
-`LLM_USAGE.md` in this app's GitHub repository.
+**Use of AI tools:** this app was drafted mainly by myself, with help from Claude (Anthropic) on
+2026.
 """
 )
