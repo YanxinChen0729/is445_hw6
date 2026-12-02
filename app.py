@@ -126,15 +126,22 @@ st.caption(
 
 st.markdown(
     """
-**About this visualization.** 
-I used horizontal bars to keep
-state names readable and sorted them by total so the ranking is easy to scan.
-The stacked segments show which BFRO classifications contribute to each state's
-total. Two blues distinguish Classes A and B, while orange makes Class C easier
-to spot. The slider sets how many states appear, and the classification filter
-recalculates the ranking for the report types you choose. With more time, I'd
-add a per-capita view alongside the raw counts to see how the ranking changes
-when state populations are taken into account.
+**About this visualization.** The top chart shows how report counts changed over
+time. They rose gradually from the 1950s, jumped around 2000, peaked in 2004, and
+then declined. The bottom chart lets you explore whether the mix of seasons
+changes over time. Summer has the most reports in every decade, and fall ranks
+second in every decade from the 1960s onward. One possible explanation is that
+more people spend time outdoors in those seasons.
+
+*Design choices:* I used an ordinal x-axis because each bar represents one year.
+The bars make the selected range easy to see. When you drag across the top chart,
+the horizontal bars below update to show reports from those years. The seasons
+stay in calendar order as the selection changes. Each season has its own color
+and an axis label, so readers can identify it either way.
+
+*With more time:* I'd show each year's share of all reports, add a note about the
+jump around 2000 after looking into what might explain it, and compare report
+counts with outdoor recreation data.
 """
 )
 
@@ -188,18 +195,14 @@ else:
 # TODO (Elsie): rewrite this paragraph in your own words before submitting.
 st.markdown(
     f"""
-**About this visualization.** *(draft)*
-This chart highlights which states have the most reports. Washington is far ahead
-({state_counts.iloc[0] if len(state_counts) else 0:,} reports with the current filters),
-followed by California, Florida and Ohio, so reports are not only a Pacific Northwest
-story. *Design choices:* I used a horizontal bar chart sorted from most to fewest reports,
-because state names are long and are easier to read on the y-axis, and sorted bars make
-the ranking clear. Bars are stacked by classification, with two shades of blue for
-Class A and B (related categories) and orange for the rare Class C. The slider and the
-classification filter let readers choose how many states to compare and whether to look
-only at clear sightings (Class A).
-*With more time:* these are raw counts, so states with more people (or more forest) will
-have more reports; I would divide by state population or forest area, and add a map.
+**About this visualization.** {ranking_text} I used horizontal bars to keep
+state names readable and sorted them by total so the ranking is easy to scan.
+The stacked segments show which BFRO classifications contribute to each state's
+total. Two blues distinguish Classes A and B, while orange makes Class C easier
+to spot. The slider sets how many states appear, and the classification filter
+recalculates the ranking for the report types you choose. With more time, I'd
+add a per-capita view alongside the raw counts to see how the ranking changes
+when state populations are taken into account.
 """
 )
 
